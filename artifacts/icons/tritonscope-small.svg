@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="1024" height="1024">
+  <!-- Simplified TritonScope icon for 16-32 px: no fine grid, no glow, thicker trace. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a4a"/>
+      <stop offset="1" stop-color="#0a1020"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="url(#tile)"/>
+  <rect x="3" y="4" width="26" height="24" rx="3" fill="#050a16"/>
+  <rect x="3" y="4" width="26" height="24" rx="3" fill="none" stroke="#5b8def" stroke-opacity="0.45" stroke-width="0.75"/>
+  <!-- trident shaft: trigger cursor under the middle peak -->
+  <path d="M16 22V28" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="2"/>
+  <!-- trace: three peaks, tallest in the middle -->
+  <path d="M3 21H7.75L10 11.5L12 20.25H14L16 7L18 20.25H20L22 11.5L24.25 21H29"
+        fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- trigger marker -->
+  <path d="M14.5 1.75H17.5L16 3.5Z" fill="#f5c518"/>
+</svg>
