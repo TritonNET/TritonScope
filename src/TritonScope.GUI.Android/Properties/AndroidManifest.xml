@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
+	<!-- No permissions yet: the design build talks to nothing. USB host access comes with the scope connection. -->
+	<application android:label="TritonScope" android:icon="@drawable/icon" />
+</manifest>

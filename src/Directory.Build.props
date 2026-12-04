@@ -1,0 +1,13 @@
+<Project>
+  <!-- Settings shared by every TritonScope project. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <Product>TritonScope</Product>
+    <Authors>Kushan Fernando</Authors>
+    <Copyright>Copyright (c) 2026 Kushan Fernando</Copyright>
+    <!-- The app icon sources live in artifacts/icons at the repository root. -->
+    <TritonIconsDir>$(MSBuildThisFileDirectory)..\artifacts\icons\</TritonIconsDir>
+  </PropertyGroup>
+</Project>

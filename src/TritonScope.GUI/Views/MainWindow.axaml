@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:TritonScope.GUI.ViewModels"
+        xmlns:views="using:TritonScope.GUI.Views"
+        mc:Ignorable="d" d:DesignWidth="1500" d:DesignHeight="860"
+        x:Class="TritonScope.GUI.Views.MainWindow"
+        x:DataType="vm:VmScope"
+        Icon="avares://TritonScope.GUI/Assets/Icons/tritonscope.ico"
+        Title="TritonScope"
+        Width="1500" Height="860" MinWidth="360" MinHeight="360"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PanelBrush}">
+  <views:MainView />
+</Window>

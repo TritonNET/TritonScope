@@ -1,0 +1,290 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:TritonScope.GUI.ViewModels"
+             xmlns:c="using:TritonScope.GUI.Controls"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="1600"
+             x:Class="TritonScope.GUI.Views.PhoneSections"
+             x:DataType="vm:VmScope">
+  <!-- The panel's sections one under another, for a phone, in a list that scrolls under the
+       screen. Knobs are steppers whose value can also be swiped like a thumb wheel. -->
+  <StackPanel Spacing="10">
+
+    <!-- ===================================================== VERTICAL -->
+    <Border Classes="dsec">
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="Auto,*">
+          <StackPanel Orientation="Horizontal">
+            <Border Classes="dtick" />
+            <TextBlock Classes="dhead" Text="VERTICAL" />
+          </StackPanel>
+          <Border Grid.Column="1" Classes="drule" Margin="10,0,0,0" />
+        </Grid>
+
+        <!-- CH1 -->
+        <StackPanel Spacing="8" Classes.chanoff="{Binding !Ch1.IsOn}">
+          <StackPanel.Resources>
+            <SolidColorBrush x:Key="Accent" Color="#FFE600" />
+            <SolidColorBrush x:Key="AccentDim" Color="#99FFE600" />
+            <SolidColorBrush x:Key="AccentTint" Color="#1CFFE600" />
+          </StackPanel.Resources>
+          <Grid ColumnDefinitions="70,8,58,10,*">
+            <Button Classes="dk" Classes.lit="{Binding Ch1.IsOn}" Classes.active="{Binding Ch1.IsSelected}" Content="CH1"
+                    Command="{Binding KeyCommand}" CommandParameter="CH1" />
+            <Button Grid.Column="2" Classes="dk pill" Classes.on="{Binding Ch1.IsOn}" Content="{Binding Ch1.PowerText}"
+                    Command="{Binding Ch1.PowerCommand}" />
+            <Border Grid.Column="4" Classes="dseg">
+              <UniformGrid Columns="3">
+                <Button Classes="seg" Classes.sel="{Binding Ch1.Coupling, Converter={x:Static c:Conv.Is}, ConverterParameter=DC}"
+                        Content="DC" Command="{Binding Ch1.ChooseCouplingCommand}" CommandParameter="DC" />
+                <Button Classes="seg" Classes.sel="{Binding Ch1.Coupling, Converter={x:Static c:Conv.Is}, ConverterParameter=AC}"
+                        Content="AC" Command="{Binding Ch1.ChooseCouplingCommand}" CommandParameter="AC" />
+                <Button Classes="seg" Classes.sel="{Binding Ch1.Coupling, Converter={x:Static c:Conv.Is}, ConverterParameter=GND}"
+                        Content="GND" Command="{Binding Ch1.ChooseCouplingCommand}" CommandParameter="GND" />
+              </UniformGrid>
+            </Border>
+          </Grid>
+          <Grid ColumnDefinitions="70,*,8,64" RowDefinitions="Auto,8,Auto">
+            <TextBlock Classes="dcap" Text="POSITION" />
+            <c:Stepper Grid.Column="1" Swipe="True" Text="{Binding Ch1.PositionText}" StepCommand="{Binding Ch1.PositionStepCommand}" />
+            <Button Grid.Column="3" Classes="dk push" Content="ZERO" Command="{Binding Ch1.PositionZeroCommand}" />
+            <TextBlock Grid.Row="2" Classes="dcap" Text="SCALE" />
+            <c:Stepper Grid.Row="2" Grid.Column="1" Swipe="True" Text="{Binding Ch1.ScaleText}" StepCommand="{Binding Ch1.ScaleStepCommand}" />
+            <Button Grid.Row="2" Grid.Column="3" Classes="dk push" Classes.on="{Binding Ch1.Fine}" Content="FINE" Command="{Binding Ch1.FineToggleCommand}" />
+          </Grid>
+        </StackPanel>
+
+        <Border Classes="drule" Margin="0,4" />
+
+        <!-- CH2 -->
+        <StackPanel Spacing="8" Classes.chanoff="{Binding !Ch2.IsOn}">
+          <StackPanel.Resources>
+            <SolidColorBrush x:Key="Accent" Color="#33E0FF" />
+            <SolidColorBrush x:Key="AccentDim" Color="#9933E0FF" />
+            <SolidColorBrush x:Key="AccentTint" Color="#1C33E0FF" />
+          </StackPanel.Resources>
+          <Grid ColumnDefinitions="70,8,58,10,*">
+            <Button Classes="dk" Classes.lit="{Binding Ch2.IsOn}" Classes.active="{Binding Ch2.IsSelected}" Content="CH2"
+                    Command="{Binding KeyCommand}" CommandParameter="CH2" />
+            <Button Grid.Column="2" Classes="dk pill" Classes.on="{Binding Ch2.IsOn}" Content="{Binding Ch2.PowerText}"
+                    Command="{Binding Ch2.PowerCommand}" />
+            <Border Grid.Column="4" Classes="dseg">
+              <UniformGrid Columns="3">
+                <Button Classes="seg" Classes.sel="{Binding Ch2.Coupling, Converter={x:Static c:Conv.Is}, ConverterParameter=DC}"
+                        Content="DC" Command="{Binding Ch2.ChooseCouplingCommand}" CommandParameter="DC" />
+                <Button Classes="seg" Classes.sel="{Binding Ch2.Coupling, Converter={x:Static c:Conv.Is}, ConverterParameter=AC}"
+                        Content="AC" Command="{Binding Ch2.ChooseCouplingCommand}" CommandParameter="AC" />
+                <Button Classes="seg" Classes.sel="{Binding Ch2.Coupling, Converter={x:Static c:Conv.Is}, ConverterParameter=GND}"
+                        Content="GND" Command="{Binding Ch2.ChooseCouplingCommand}" CommandParameter="GND" />
+              </UniformGrid>
+            </Border>
+          </Grid>
+          <Grid ColumnDefinitions="70,*,8,64" RowDefinitions="Auto,8,Auto">
+            <TextBlock Classes="dcap" Text="POSITION" />
+            <c:Stepper Grid.Column="1" Swipe="True" Text="{Binding Ch2.PositionText}" StepCommand="{Binding Ch2.PositionStepCommand}" />
+            <Button Grid.Column="3" Classes="dk push" Content="ZERO" Command="{Binding Ch2.PositionZeroCommand}" />
+            <TextBlock Grid.Row="2" Classes="dcap" Text="SCALE" />
+            <c:Stepper Grid.Row="2" Grid.Column="1" Swipe="True" Text="{Binding Ch2.ScaleText}" StepCommand="{Binding Ch2.ScaleStepCommand}" />
+            <Button Grid.Row="2" Grid.Column="3" Classes="dk push" Classes.on="{Binding Ch2.Fine}" Content="FINE" Command="{Binding Ch2.FineToggleCommand}" />
+          </Grid>
+        </StackPanel>
+
+        <Border Classes="drule" Margin="0,4" />
+
+        <!-- MATH -->
+        <StackPanel Spacing="8" Classes.chanoff="{Binding !MathChannel.IsOn}">
+          <StackPanel.Resources>
+            <SolidColorBrush x:Key="Accent" Color="#FF5CF4" />
+            <SolidColorBrush x:Key="AccentDim" Color="#99FF5CF4" />
+            <SolidColorBrush x:Key="AccentTint" Color="#1CFF5CF4" />
+          </StackPanel.Resources>
+          <Grid ColumnDefinitions="70,8,58,10,*">
+            <Button Classes="dk" Classes.lit="{Binding MathChannel.IsOn}" Classes.active="{Binding MathChannel.IsSelected}" Content="MATH"
+                    Command="{Binding KeyCommand}" CommandParameter="MATH" />
+            <Button Grid.Column="2" Classes="dk pill" Classes.on="{Binding MathChannel.IsOn}" Content="{Binding MathChannel.PowerText}"
+                    Command="{Binding MathChannel.PowerCommand}" />
+          </Grid>
+          <Grid ColumnDefinitions="70,*,8,64" RowDefinitions="Auto,8,Auto">
+            <TextBlock Classes="dcap" Text="POSITION" />
+            <c:Stepper Grid.Column="1" Swipe="True" Text="{Binding MathChannel.PositionText}" StepCommand="{Binding MathChannel.PositionStepCommand}" />
+            <Button Grid.Column="3" Classes="dk push" Content="ZERO" Command="{Binding MathChannel.PositionZeroCommand}" />
+            <TextBlock Grid.Row="2" Classes="dcap" Text="SCALE" />
+            <c:Stepper Grid.Row="2" Grid.Column="1" Swipe="True" Text="{Binding MathChannel.ScaleText}" StepCommand="{Binding MathChannel.ScaleStepCommand}" />
+          </Grid>
+        </StackPanel>
+
+        <Border Classes="drule" Margin="0,4" />
+
+        <!-- REF -->
+        <StackPanel Spacing="8" Classes.chanoff="{Binding !RefChannel.IsOn}">
+          <StackPanel.Resources>
+            <SolidColorBrush x:Key="Accent" Color="#F0F2F5" />
+            <SolidColorBrush x:Key="AccentDim" Color="#99F0F2F5" />
+            <SolidColorBrush x:Key="AccentTint" Color="#1CF0F2F5" />
+          </StackPanel.Resources>
+          <Grid ColumnDefinitions="70,8,58,10,*">
+            <Button Classes="dk" Classes.lit="{Binding RefChannel.IsOn}" Classes.active="{Binding RefChannel.IsSelected}" Content="REF"
+                    Command="{Binding KeyCommand}" CommandParameter="REF" />
+            <Button Grid.Column="2" Classes="dk pill" Classes.on="{Binding RefChannel.IsOn}" Content="{Binding RefChannel.PowerText}"
+                    Command="{Binding RefChannel.PowerCommand}" />
+          </Grid>
+          <Grid ColumnDefinitions="70,*,8,64" RowDefinitions="Auto,8,Auto">
+            <TextBlock Classes="dcap" Text="POSITION" />
+            <c:Stepper Grid.Column="1" Swipe="True" Text="{Binding RefChannel.PositionText}" StepCommand="{Binding RefChannel.PositionStepCommand}" />
+            <Button Grid.Column="3" Classes="dk push" Content="ZERO" Command="{Binding RefChannel.PositionZeroCommand}" />
+            <TextBlock Grid.Row="2" Classes="dcap" Text="SCALE" />
+            <c:Stepper Grid.Row="2" Grid.Column="1" Swipe="True" Text="{Binding RefChannel.ScaleText}" StepCommand="{Binding RefChannel.ScaleStepCommand}" />
+          </Grid>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- ===================================================== HORIZONTAL (white) -->
+    <Border Classes="dsec">
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="Auto,*">
+          <StackPanel Orientation="Horizontal">
+            <Border Classes="dtick" />
+            <TextBlock Classes="dhead" Text="HORIZONTAL" />
+          </StackPanel>
+          <Border Grid.Column="1" Classes="drule" Margin="10,0,0,0" />
+        </Grid>
+        <Grid ColumnDefinitions="70,*,8,64" RowDefinitions="Auto,8,Auto,8,Auto">
+          <TextBlock Classes="dcap" Text="POSITION" />
+          <c:Stepper Grid.Column="1" Swipe="True" Text="{Binding HorizontalOffsetText}" StepCommand="{Binding HorizontalPositionCommand}" Reverse="True" />
+          <Button Grid.Column="3" Classes="dk push" Content="ZERO" Command="{Binding HorizontalPositionPushCommand}" />
+          <TextBlock Grid.Row="2" Classes="dcap" Text="SCALE" />
+          <c:Stepper Grid.Row="2" Grid.Column="1" Swipe="True" Text="{Binding TimePerDivText}" StepCommand="{Binding HorizontalScaleCommand}" Reverse="True" />
+          <Button Grid.Row="2" Grid.Column="3" Classes="dk push" Classes.on="{Binding Delayed}" Content="DELAY"
+                  Command="{Binding HorizontalScalePushCommand}" />
+          <Button Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Classes="dk"
+                  Classes.active="{Binding OpenMenu, Converter={x:Static c:Conv.Is}, ConverterParameter=Horizontal}"
+                  Content="MENU" Command="{Binding KeyCommand}" CommandParameter="HMENU" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- ===================================================== TRIGGER -->
+    <Border Classes="dsec">
+      <Border.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#FF8A1F" />
+        <SolidColorBrush x:Key="AccentDim" Color="#99FF8A1F" />
+        <SolidColorBrush x:Key="AccentTint" Color="#1FFF8A1F" />
+      </Border.Resources>
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="Auto,*">
+          <StackPanel Orientation="Horizontal">
+            <Border Classes="dtick" />
+            <TextBlock Classes="dhead" Text="TRIGGER" />
+          </StackPanel>
+          <Border Grid.Column="1" Classes="drule" Margin="10,0,0,0" />
+        </Grid>
+        <Grid ColumnDefinitions="70,*,8,64" RowDefinitions="Auto,8,Auto">
+          <TextBlock Classes="dcap" Text="LEVEL" />
+          <c:Stepper Grid.Column="1" Swipe="True" Text="{Binding TriggerLevelValue}" StepCommand="{Binding TriggerLevelStepCommand}" />
+          <Button Grid.Column="3" Classes="dk push" Content="ZERO" Command="{Binding TriggerLevelPushCommand}" />
+          <UniformGrid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Columns="3" ColumnSpacing="8">
+            <Button Classes="dk" Classes.active="{Binding OpenMenu, Converter={x:Static c:Conv.Is}, ConverterParameter=Trigger}"
+                    Content="MENU" Command="{Binding KeyCommand}" CommandParameter="TMENU" />
+            <Button Classes="dk" Content="50%" Command="{Binding KeyCommand}" CommandParameter="50%" />
+            <Button Classes="dk" Content="FORCE" Command="{Binding KeyCommand}" CommandParameter="FORCE" />
+          </UniformGrid>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- ===================================================== MENU -->
+    <Border Classes="dsec">
+      <Border.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#4D9BFF" />
+        <SolidColorBrush x:Key="AccentDim" Color="#994D9BFF" />
+        <SolidColorBrush x:Key="AccentTint" Color="#1F4D9BFF" />
+      </Border.Resources>
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="Auto,*">
+          <StackPanel Orientation="Horizontal">
+            <Border Classes="dtick" />
+            <TextBlock Classes="dhead" Text="MENU" />
+          </StackPanel>
+          <Border Grid.Column="1" Classes="drule" Margin="10,0,0,0" />
+        </Grid>
+        <UniformGrid Columns="3" ColumnSpacing="8" RowSpacing="8">
+          <Button Classes="dk" Classes.active="{Binding OpenMenu, Converter={x:Static c:Conv.Is}, ConverterParameter=Measure}"
+                  Content="Measure" Command="{Binding KeyCommand}" CommandParameter="Measure" />
+          <Button Classes="dk" Classes.active="{Binding OpenMenu, Converter={x:Static c:Conv.Is}, ConverterParameter=Acquire}"
+                  Content="Acquire" Command="{Binding KeyCommand}" CommandParameter="Acquire" />
+          <Button Classes="dk" Classes.active="{Binding OpenMenu, Converter={x:Static c:Conv.Is}, ConverterParameter=Storage}"
+                  Content="Storage" Command="{Binding KeyCommand}" CommandParameter="Storage" />
+          <Button Classes="dk" Classes.active="{Binding OpenMenu, Converter={x:Static c:Conv.Is}, ConverterParameter=Cursor}"
+                  Content="Cursor" Command="{Binding KeyCommand}" CommandParameter="Cursor" />
+          <Button Classes="dk" Classes.active="{Binding OpenMenu, Converter={x:Static c:Conv.Is}, ConverterParameter=Display}"
+                  Content="Display" Command="{Binding KeyCommand}" CommandParameter="Display" />
+          <Button Classes="dk" Classes.active="{Binding OpenMenu, Converter={x:Static c:Conv.Is}, ConverterParameter=Utility}"
+                  Content="Utility" Command="{Binding KeyCommand}" CommandParameter="Utility" />
+        </UniformGrid>
+        <Grid ColumnDefinitions="70,*,8,64" RowDefinitions="Auto,8,Auto">
+          <Button Grid.Column="1" Grid.ColumnSpan="3" Classes="dk" Classes.active="{Binding MenuVisible}"
+                  Content="MENU ON / OFF" Command="{Binding KeyCommand}" CommandParameter="MENU" />
+          <TextBlock Grid.Row="2" Classes="dcap" Text="MULTI" />
+          <c:Stepper Grid.Row="2" Grid.Column="1" Swipe="True" Text="{Binding MultiFunctionText}" StepCommand="{Binding MultiFunctionCommand}" />
+          <Button Grid.Row="2" Grid.Column="3" Classes="dk push" Content="PUSH" Command="{Binding MultiFunctionPushCommand}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- ===================================================== MEASURE -->
+    <Border Classes="dsec">
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="Auto,*">
+          <StackPanel Orientation="Horizontal">
+            <Border Classes="dtick" />
+            <TextBlock Classes="dhead" Text="MEASURE" />
+          </StackPanel>
+          <Border Grid.Column="1" Classes="drule" Margin="10,0,0,0" />
+        </Grid>
+        <Grid ColumnDefinitions="44,*,8,*,8,*">
+          <TextBlock Grid.Column="1" Classes="dcap" Text="FREQ" HorizontalAlignment="Center" />
+          <TextBlock Grid.Column="3" Classes="dcap" Text="Vpp" HorizontalAlignment="Center" />
+          <TextBlock Grid.Column="5" Classes="dcap" Text="MEAN" HorizontalAlignment="Center" />
+        </Grid>
+        <Grid ColumnDefinitions="44,*,8,*,8,*">
+          <Grid.Resources>
+            <SolidColorBrush x:Key="Accent" Color="#FFE600" />
+          </Grid.Resources>
+          <TextBlock Classes="dcap" Text="CH1" Foreground="{DynamicResource Accent}" />
+          <Border Grid.Column="1" Classes="dwell"><TextBlock Text="{Binding Ch1.FrequencyText}" /></Border>
+          <Border Grid.Column="3" Classes="dwell"><TextBlock Text="{Binding Ch1.PeakToPeakText}" /></Border>
+          <Border Grid.Column="5" Classes="dwell"><TextBlock Text="{Binding Ch1.MeanText}" /></Border>
+        </Grid>
+        <Grid ColumnDefinitions="44,*,8,*,8,*">
+          <Grid.Resources>
+            <SolidColorBrush x:Key="Accent" Color="#33E0FF" />
+          </Grid.Resources>
+          <TextBlock Classes="dcap" Text="CH2" Foreground="{DynamicResource Accent}" />
+          <Border Grid.Column="1" Classes="dwell"><TextBlock Text="{Binding Ch2.FrequencyText}" /></Border>
+          <Border Grid.Column="3" Classes="dwell"><TextBlock Text="{Binding Ch2.PeakToPeakText}" /></Border>
+          <Border Grid.Column="5" Classes="dwell"><TextBlock Text="{Binding Ch2.MeanText}" /></Border>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <!-- ===================================================== the app and the scope -->
+    <Border Classes="dsec" Padding="12">
+      <Grid ColumnDefinitions="Auto,12,*,Auto">
+        <Image Source="avares://TritonScope.GUI/Assets/Icons/tritonscope-128.png" Width="36" Height="36" />
+        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+          <TextBlock Text="TritonScope" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource DkText}" />
+          <TextBlock Text="RIGOL DS1102E" FontSize="11" Foreground="{StaticResource DkMuted}" LetterSpacing="0.5" />
+        </StackPanel>
+        <Border Grid.Column="3" VerticalAlignment="Center" CornerRadius="11" Padding="9,4" Background="#211A08"
+                BorderBrush="#5C4712" BorderThickness="1">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Ellipse Width="7" Height="7" Fill="#FFB020" VerticalAlignment="Center" />
+            <TextBlock Text="DEMO" FontSize="10.5" FontWeight="SemiBold" LetterSpacing="1" Foreground="#FFB020" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+  </StackPanel>
+</UserControl>

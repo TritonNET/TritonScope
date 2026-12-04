@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TritonScope.GUI.Views.MainView"
+             Background="{StaticResource PanelBrush}">
+  <!-- Picks the desktop panel or a phone layout from the space available (see MainView.axaml.cs). -->
+  <ContentControl x:Name="Host" />
+</UserControl>

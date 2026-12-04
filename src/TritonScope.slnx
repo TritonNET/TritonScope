@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TritonScope.GUI/TritonScope.GUI.csproj" />
+  <Project Path="TritonScope.GUI.Desktop/TritonScope.GUI.Desktop.csproj" />
+  <Project Path="TritonScope.GUI.Android/TritonScope.GUI.Android.csproj">
+    <Deploy />
+  </Project>
+</Solution>

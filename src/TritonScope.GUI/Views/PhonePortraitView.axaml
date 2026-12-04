@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:TritonScope.GUI.ViewModels"
+             xmlns:c="using:TritonScope.GUI.Controls"
+             xmlns:views="using:TritonScope.GUI.Views"
+             mc:Ignorable="d" d:DesignWidth="393" d:DesignHeight="873"
+             x:Class="TritonScope.GUI.Views.PhonePortraitView"
+             x:DataType="vm:VmScope"
+             Classes="touch"
+             Background="{StaticResource DkBg}">
+  <!-- An upright phone: the screen and RUN/STOP stay put at the top; the panel's sections
+       scroll underneath. Tapping a menu cell on the screen presses its soft key. -->
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border Margin="8,8,8,0" Padding="5" CornerRadius="8" Background="#050607" BorderBrush="#1F242B" BorderThickness="1">
+      <c:ScopeScreen Scope="{Binding}" />
+    </Border>
+    <views:RunControls Grid.Row="1" Margin="8" />
+    <ScrollViewer Grid.Row="2">
+      <views:PhoneSections Margin="8,0,8,12" />
+    </ScrollViewer>
+  </Grid>
+</UserControl>

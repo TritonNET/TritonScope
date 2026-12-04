@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:TritonScope.GUI.ViewModels"
+             xmlns:c="using:TritonScope.GUI.Controls"
+             xmlns:views="using:TritonScope.GUI.Views"
+             mc:Ignorable="d" d:DesignWidth="873" d:DesignHeight="393"
+             x:Class="TritonScope.GUI.Views.PhoneLandscapeView"
+             x:DataType="vm:VmScope"
+             Classes="touch"
+             Background="{StaticResource DkBg}">
+  <!-- A phone on its side: the screen as tall as the phone on the left; RUN/STOP at the top of
+       the column on the right, the panel's sections scrolling under it. -->
+  <Grid ColumnDefinitions="*,Auto">
+    <Border Margin="8" Padding="5" CornerRadius="8" Background="#050607" BorderBrush="#1F242B" BorderThickness="1"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+      <c:ScopeScreen Scope="{Binding}" />
+    </Border>
+    <Grid Grid.Column="1" Width="350" RowDefinitions="Auto,*" Margin="0,8,8,0">
+      <views:RunControls Margin="0,0,0,8" />
+      <ScrollViewer Grid.Row="1">
+        <views:PhoneSections Margin="0,0,0,12" />
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

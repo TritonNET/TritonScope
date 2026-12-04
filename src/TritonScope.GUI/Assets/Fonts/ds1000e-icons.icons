@@ -1,0 +1,415 @@
+# Rigol DS1000E (DS1102E) screen icons, traced from 320x234 captures (imgs2/oNNNNN_*.png).
+# One letter per colour, "." = transparent. Coordinates are the inclusive capture box x0,y0-x1,y1.
+# Single-colour icons are drawn by the firmware in the owning channel colour: tint them.
+
+# Y: CH1 yellow / channel colour placeholder for tinted icons
+# N: CH2 cyan
+# M: math magenta
+# W: white (REF flag, popup knob)
+# O: orange (waveform-area trigger marker, memory-bar T)
+# P: orange (bottom-bar T box)
+# G: dimmed CH1 yellow (top-bar trigger-type icons while a menu is open)
+# C: menu label colour (page-down and return arrows)
+# T: menu value-box text colour (arrows inside white value boxes)
+# S: menu value colour (slope icon in the Trigger menu)
+# F: menu knob icon colour
+# V: menu pointer triangle
+# Z: popup scroll triangle
+# K: black (status box)
+# B: USB icon outline
+# D: USB icon inner outline
+# L: USB icon light
+# E: USB icon stripe
+# U: USB icon plug
+color Y #FFFF00
+color N #42C6C6
+color M #FE52FE
+color W #FFFFFF
+color O #FF8400
+color P #FE8400
+color G #C6C600
+color C #DEFFFF
+color T #428484
+color S #63B5B5
+color F #CCFFFF
+color V #336666
+color Z #FEFEFE
+color K #000000
+color B #5A84BD
+color D #39639C
+color L #A5BDEF
+color E #A5CEEF
+color U #4273BD
+
+# top-bar trigger slope icon; drawn at x 242, y 4 in the full-width top bar (trigger colour); source o00297 x 242-248, y 4-10 (7x7)
+icon slope-rising
+...YYYY
+...Y...
+..YYY..
+.YYYYY.
+...Y...
+...Y...
+YYYY...
+
+# top-bar pulse-width trigger icon; source o00218 x 241-249, y 4-10 (9x7)
+icon trigger-pulse
+..GGGGG..
+..G...G..
+..G...G..
+..G...G..
+..G...G..
+..G...G..
+GGG...GGG
+
+# top-bar video trigger icon; source o00387 x 239-252, y 4-10 (14x7)
+icon trigger-video
+.......GG.....
+.......G.G....
+.......G..G...
+.....G.G...G..
+GG.GGGGG....GG
+.G.G.G........
+.GGG..........
+
+# Trigger menu "Slope" value icon; source o00345 x 278-297, y 121-133 (20x13)
+icon slope-rising-menu
+..........SSSSSSSSSS
+..........S.........
+..........S.........
+..........S.........
+.........SSS........
+........SSSSS.......
+.......SSSSSSS......
+......SSSSSSSSS.....
+..........S.........
+..........S.........
+..........S.........
+..........S.........
+SSSSSSSSSSS.........
+
+# top-bar trigger source box, rounded, digit cut out (transparent); source o00297 x 257-265, y 3-11 (9x9)
+icon trigger-source-1
+.YYYYYYY.
+YYYY.YYYY
+YYY..YYYY
+YYYY.YYYY
+YYYY.YYYY
+YYYY.YYYY
+YYYY.YYYY
+YYY...YYY
+.YYYYYYY.
+
+# bottom-bar coupling symbol; 7x7 box at x 23, y 222 (cell after "CH1"); channel colour, or cut out of an inverted label; source o00255 x 23-29, y 222-228 (7x7)
+icon coupling-dc
+.......
+.......
+Y.Y.Y.Y
+.......
+.......
+YYYYYYY
+.......
+
+# bottom-bar AC coupling "~", same 7x7 box; source o00142 x 23-29, y 222-228 (7x7)
+icon coupling-ac
+.......
+.......
+..Y....
+.Y.Y.Y.
+.Y.Y.Y.
+....Y..
+.......
+
+# bottom-bar GND coupling, same 7x7 box (traced from the cut-out in an inverted label); source o00224 x 23-29, y 222-228 (7x7)
+icon coupling-gnd
+.......
+...Y...
+...Y...
+...Y...
+.YYYYY.
+.......
+..YYY..
+
+# bottom-bar boxed "B" (BW limit on); B cut out, no top border; channel colour; source o00142 x 71-77, y 222-229 (7x8)
+icon bandwidth-limit
+Y....YY
+Y.YYY.Y
+Y.YYY.Y
+Y....YY
+Y.YYY.Y
+Y.YYY.Y
+Y....YY
+YYYYYYY
+
+# left-edge CH1 ground/offset flag, digit transparent; source o00297 x 0-10, y 104-110 (11x7)
+icon flag-1
+YYYYYYYY...
+YYY..YYYY..
+YYYY.YYYYY.
+YYYY.YYYYYY
+YYYY.YYYYY.
+YYY...YYY..
+YYYYYYYY...
+
+# left-edge CH2 flag; source o00142 x 0-10, y 152-158 (11x7)
+icon flag-2
+NNNNNNNN...
+NNN..NNNN..
+NN.NN.NNNN.
+NNNN.NNNNNN
+NNN.NNNNNN.
+NN....NNN..
+NNNNNNNN...
+
+# left-edge REF flag; source o00297 x 0-10, y 175-181 (11x7)
+icon flag-r
+WWWWWWWW...
+WW...WWWW..
+WW.WW.WWWW.
+WW...WWWWWW
+WW.WW.WWWW.
+WW.WW.WWW..
+WWWWWWWW...
+
+# left-edge MATH flag; source o00255 x 0-10, y 153-159 (11x7)
+icon flag-m
+MMMMMMMM...
+MMM.M.MMM..
+MM.M.M.MMM.
+MM.M.M.MMMM
+MM.M.M.MMM.
+MM.M.M.MM..
+MMMMMMMM...
+
+# orange trigger-position marker at the top of the waveform area: down arrow + tag with "T" transparent; source o00297 x 159-165, y 16-29 (7x14)
+icon trigger-position-marker
+OOOOOOO
+.OOOOO.
+..OOO..
+...O...
+OOOOOOO
+O.....O
+OOO.OOO
+OOO.OOO
+OOO.OOO
+OOO.OOO
+OOOOOOO
+.OOOOO.
+..OOO..
+...O...
+
+# small orange "T" above the memory-depth bar; source o00297 x 160-164, y 1-4 (5x4)
+icon memory-trigger-t
+OOOOO
+..O..
+..O..
+..O..
+
+# bottom-bar rounded box with "T" cut out, left of the trigger-offset arrow; source o00142 x 255-261, y 222-228 (7x7)
+icon trigger-box-t
+.PPPPP.
+P.....P
+PPP.PPP
+PPP.PPP
+PPP.PPP
+PPP.PPP
+.PPPPP.
+
+# menu "next page" arrow (soft key 5); source o00142 x 268-310, y 202-215 (43x14)
+icon page-down
+.............CCCCCCCCCCCCCCCCC.............
+.............CCCCCCCCCCCCCCCCC.............
+.............CCCCCCCCCCCCCCCCC.............
+.............CCCCCCCCCCCCCCCCC.............
+.............CCCCCCCCCCCCCCCCC.............
+.............CCCCCCCCCCCCCCCCC.............
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+...CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...
+......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC......
+.........CCCCCCCCCCCCCCCCCCCCCCCCC.........
+............CCCCCCCCCCCCCCCCCCC............
+...............CCCCCCCCCCCCC...............
+..................CCCCCCC..................
+.....................C.....................
+
+# menu "return/up a level" arrow; source o00278 x 276-303, y 190-205 (28x16)
+icon menu-return
+........CC..................
+......CCCCCC................
+....CCCCCCCCCC..............
+..CCCCCCCCCCCCCC............
+CCCCCCCCCCCCCCCCCC..........
+......CCCCCC................
+......CCCCCC................
+......CCCCCC................
+......CCCCCC................
+......CCCCCC................
+......CCCCCC................
+......CCCCCCCCCCCCCCCCCCCCCC
+......CCCCCCCCCCCCCCCCCCCCCC
+......CCCCCCCCCCCCCCCCCCCCCC
+......CCCCCCCCCCCCCCCCCCCCCC
+......CCCCCCCCCCCCCCCCCCCCCC
+
+# file browser value-box up arrow; source o00278 x 285-293, y 28-39 (9x12)
+icon arrow-up
+....T....
+...TTT...
+..TTTTT..
+.TTTTTTT.
+TTTTTTTTT
+...TTT...
+...TTT...
+...TTT...
+...TTT...
+...TTT...
+...TTT...
+...TTT...
+
+# file browser value-box down arrow; source o00278 x 284-292, y 69-80 (9x12)
+icon arrow-down
+...TTT...
+...TTT...
+...TTT...
+...TTT...
+...TTT...
+...TTT...
+...TTT...
+TTTTTTTTT
+.TTTTTTT.
+..TTTTT..
+...TTT...
+....T....
+
+# file browser value-box delete cross; source o00278 x 282-294, y 110-122 (13x13)
+icon delete-x
+TTT.........T
+TTTT......TT.
+.TTTT....TT..
+...TTT..TT...
+....TTTTT....
+.....TTT.....
+....TTTTT....
+...TTT..TT...
+..TTT....TT..
+.TTT......T..
+TTTT.......T.
+TTT..........
+.T..........T
+
+# menu "turn the multifunction knob" icon; source o00143 x 281-296, y 197-209 (16x13)
+icon knob
+..........FFF...
+...F......FFFF..
+...F........FFF.
+..FFF........FF.
+..FFF.........FF
+.FFFFF........FF
+FFFFFFF.......FF
+...F..........FF
+...FF........FF.
+....FF......FFF.
+....FFFF..FFFF..
+.....FFFFFFFF...
+.......FFFF.....
+
+# same icon at the top of a popup list (1 px wider); source o00143 x 203-219, y 117-129 (17x13)
+icon knob-popup
+...........WWW...
+...W.......WWWW..
+...W.........WWW.
+..WWW.........WW.
+..WWW..........WW
+.WWWWW.........WW
+WWWWWWW........WW
+...W...........WW
+...WW.........WW.
+....WW.......WWW.
+....WWWW...WWWW..
+.....WWWWWWWWW...
+.......WWWWW.....
+
+# small triangle left of a menu value box; source o00143 x 261-263, y 166-170 (3x5)
+icon menu-pointer-left
+..V
+.VV
+VVV
+.VV
+..V
+
+# popup list "more below" triangle; source o00304 x 223-227, y 184-186 (5x3)
+icon popup-more-down
+ZZZZZ
+.ZZZ.
+..Z..
+
+# top-bar USB disk present; source o00297 x 79-97, y 3-11 (19x9)
+icon usb-disk
+..BBBBBBBBBBBBBB...
+.BDDDDDDDDDDDDDB...
+BDLLLLLLLLLLLLDBUUU
+BDLLLLLLLLLLLLDBBBU
+BDEEEEEEEEEEEEDBBBU
+BDEEEEEEEEEEEEDBBBU
+BDLLLLLLLLLLLLDBUUU
+.BDDDDDDDDDDDDDB...
+..BBBBBBBBBBBBBB...
+
+# top-bar run-status box (STOP/RUN/T'D/AUTO), black with the 4 corner pixels cut; text at x 44, y 4; source o00297 x 38-75, y 2-12 (38x11)
+icon run-status-box
+.KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK.
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+.KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK.
+
+# measure readout "(1)" as drawn inside "Freq(1)=": 2 status cells wide, not font glyphs; source o00644 x 42-50, y 205-211 (9x7)
+icon measure-ch1-paren
+.Y..Y..Y.
+Y..YY...Y
+Y...Y...Y
+Y...Y...Y
+Y...Y...Y
+Y...Y...Y
+.Y.YYY.Y.
+
+# designed, not traced (vertical flip of slope-rising); no capture shows it
+icon slope-falling
+YYYY...
+...Y...
+...Y...
+.YYYYY.
+..YYY..
+...Y...
+...YYYY
+
+# designed, not traced (rising-edge frame with a double arrow); no capture shows it
+icon slope-either
+...YYYY
+..YYY..
+.YYYYY.
+...Y...
+.YYYYY.
+..YYY..
+YYYY...
+
+# designed, not traced (vertical flip of slope-rising-menu); no capture shows it
+icon slope-falling-menu
+SSSSSSSSSSS.........
+..........S.........
+..........S.........
+..........S.........
+..........S.........
+......SSSSSSSSS.....
+.......SSSSSSS......
+........SSSSS.......
+.........SSS........
+..........S.........
+..........S.........
+..........S.........
+..........SSSSSSSSSS

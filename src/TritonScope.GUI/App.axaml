@@ -1,0 +1,11 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TritonScope.GUI.App"
+             RequestedThemeVariant="Light">
+  <!-- The panel is a physical object: it stays light whatever the system theme. -->
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://TritonScope.GUI/Styles/PanelStyles.axaml" />
+    <StyleInclude Source="avares://TritonScope.GUI/Styles/DarkStyles.axaml" />
+  </Application.Styles>
+</Application>

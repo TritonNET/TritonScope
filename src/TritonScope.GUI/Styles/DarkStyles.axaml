@@ -1,0 +1,320 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:TritonScope.GUI.Controls">
+
+  <!-- The dark desktop panel: near-black case, graphite keys, thin-framed sections. Anything that
+       shows a section's colour (a lit key, a readout, the tick by a heading) uses the brushes
+       Accent, AccentDim and AccentTint looked up from where it sits, so a section or a channel
+       row sets its colour once in its Resources. -->
+  <Styles.Resources>
+    <SolidColorBrush x:Key="DkBg" Color="#0B0D10" />
+    <SolidColorBrush x:Key="DkSection" Color="#12151A" />
+    <SolidColorBrush x:Key="DkLine" Color="#252B33" />
+    <SolidColorBrush x:Key="DkText" Color="#D8DDE3" />
+    <SolidColorBrush x:Key="DkMuted" Color="#808A96" />
+    <SolidColorBrush x:Key="DkFaint" Color="#59626D" />
+    <SolidColorBrush x:Key="DkWell" Color="#0C0F12" />
+    <SolidColorBrush x:Key="DkKeyBorder" Color="#343B45" />
+    <SolidColorBrush x:Key="DkKeyBorderHover" Color="#4A5461" />
+    <SolidColorBrush x:Key="DkKeyPressed" Color="#15181D" />
+    <LinearGradientBrush x:Key="DkKey" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#272D35" Offset="0" />
+      <GradientStop Color="#1C2026" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DkKeyHover" StartPoint="0%,0%" EndPoint="0%,100%">
+      <GradientStop Color="#2F363F" Offset="0" />
+      <GradientStop Color="#232830" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Default accent: white, as for HORIZONTAL. -->
+    <SolidColorBrush x:Key="Accent" Color="#E6E9EE" />
+    <SolidColorBrush x:Key="AccentDim" Color="#80E6E9EE" />
+    <SolidColorBrush x:Key="AccentTint" Color="#1AE6E9EE" />
+  </Styles.Resources>
+
+  <!-- ===================================================== sections -->
+  <Style Selector="Border.dsec">
+    <Setter Property="Background" Value="{StaticResource DkSection}" />
+    <Setter Property="BorderBrush" Value="{StaticResource DkLine}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,10,12,12" />
+  </Style>
+  <Style Selector="TextBlock.dhead">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="2" />
+    <Setter Property="Foreground" Value="{StaticResource DkMuted}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.dtick">
+    <Setter Property="Width" Value="3" />
+    <Setter Property="Height" Value="11" />
+    <Setter Property="CornerRadius" Value="1" />
+    <Setter Property="Margin" Value="0,0,8,0" />
+    <Setter Property="Background" Value="{DynamicResource Accent}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.drule">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{StaticResource DkLine}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.dcap">
+    <Setter Property="FontSize" Value="10.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="1" />
+    <Setter Property="Foreground" Value="{StaticResource DkMuted}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- ===================================================== keys -->
+  <Style Selector="Button.dk">
+    <Setter Property="Background" Value="{StaticResource DkKey}" />
+    <Setter Property="Foreground" Value="{StaticResource DkText}" />
+    <Setter Property="BorderBrush" Value="{StaticResource DkKeyBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="4,0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.dk:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource DkKeyHover}" />
+    <Setter Property="BorderBrush" Value="{StaticResource DkKeyBorderHover}" />
+    <Setter Property="Foreground" Value="{StaticResource DkText}" />
+  </Style>
+  <Style Selector="Button.dk:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource DkKeyPressed}" />
+  </Style>
+  <Style Selector="Button.dk:pressed">
+    <Setter Property="RenderTransform" Value="translate(0px, 1px)" />
+  </Style>
+
+  <!-- Small keys next to a readout: what pushing the knob does. -->
+  <Style Selector="Button.dk.push">
+    <Setter Property="FontSize" Value="10.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource DkMuted}" />
+  </Style>
+
+  <!-- A channel key whose channel is on shows its colour. -->
+  <Style Selector="Button.dk.lit">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Button.dk.lit:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+
+  <!-- Active: what the screen is showing (open menu, selected channel); on: a setting that is on. -->
+  <Style Selector="Button.dk.active, Button.dk.on">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentDim}" />
+    <Setter Property="Background" Value="{DynamicResource AccentTint}" />
+  </Style>
+  <Style Selector="Button.dk.active:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.dk.on:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+    <Setter Property="Background" Value="{DynamicResource AccentTint}" />
+  </Style>
+
+  <!-- Channel on/off switch. -->
+  <Style Selector="Button.dk.pill">
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{StaticResource DkFaint}" />
+  </Style>
+
+  <Style Selector="Button.dk.pill.on">
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+
+  <!-- A measurement readout. -->
+  <Style Selector="Border.dwell">
+    <Setter Property="Background" Value="{StaticResource DkWell}" />
+    <Setter Property="BorderBrush" Value="{StaticResource DkLine}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Height" Value="32" />
+  </Style>
+  <Style Selector="Border.dwell > TextBlock">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Soft keys beside the screen. -->
+  <Style Selector="Button.dk.soft">
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="NaN" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+
+  <!-- ===================================================== segmented choice (coupling) -->
+  <Style Selector="Border.dseg">
+    <Setter Property="Background" Value="{StaticResource DkWell}" />
+    <Setter Property="BorderBrush" Value="{StaticResource DkKeyBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="Height" Value="32" />
+  </Style>
+  <Style Selector="Button.seg">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Foreground" Value="{StaticResource DkFaint}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.seg:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#1A1F25" />
+    <Setter Property="Foreground" Value="{StaticResource DkText}" />
+  </Style>
+  <Style Selector="Button.seg.sel">
+    <Setter Property="Background" Value="{DynamicResource AccentTint}" />
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+  <Style Selector="Button.seg.sel:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentTint}" />
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+  </Style>
+
+  <!-- ===================================================== stepper -->
+  <Style Selector="Border.dstep">
+    <Setter Property="Background" Value="{StaticResource DkWell}" />
+    <Setter Property="BorderBrush" Value="{StaticResource DkKeyBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Height" Value="32" />
+  </Style>
+  <Style Selector="c|Stepper:pointerover Border.dstep">
+    <Setter Property="BorderBrush" Value="{StaticResource DkKeyBorderHover}" />
+  </Style>
+  <Style Selector="RepeatButton.dstepbtn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Width" Value="30" />
+    <Setter Property="Delay" Value="350" />
+    <Setter Property="Interval" Value="70" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="RepeatButton.dstepbtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#1C2127" />
+  </Style>
+  <Style Selector="RepeatButton.dstepbtn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#242A31" />
+  </Style>
+  <Style Selector="RepeatButton.dstepbtn Path">
+    <Setter Property="Fill" Value="{StaticResource DkMuted}" />
+  </Style>
+  <Style Selector="RepeatButton.dstepbtn:pointerover Path">
+    <Setter Property="Fill" Value="{StaticResource DkText}" />
+  </Style>
+  <Style Selector="TextBlock.dvalue">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+
+  <!-- A channel that is off keeps its controls, greyed. -->
+  <Style Selector=":is(Panel).chanoff TextBlock.dvalue">
+    <Setter Property="Foreground" Value="{StaticResource DkFaint}" />
+  </Style>
+
+  <!-- ===================================================== RUN/STOP -->
+  <Style Selector="Button.drun">
+    <Setter Property="Height" Value="64" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="Background" Value="#0E2716" />
+    <Setter Property="BorderBrush" Value="#2E8F4B" />
+    <Setter Property="Foreground" Value="#3DFF74" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.drun:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#12321C" />
+    <Setter Property="BorderBrush" Value="#3DFF74" />
+    <Setter Property="Foreground" Value="#3DFF74" />
+  </Style>
+  <Style Selector="Button.drun.stopped">
+    <Setter Property="Background" Value="#2A0F0D" />
+    <Setter Property="BorderBrush" Value="#B0362C" />
+    <Setter Property="Foreground" Value="#FF5A4A" />
+  </Style>
+  <Style Selector="Button.drun.stopped:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#361310" />
+    <Setter Property="BorderBrush" Value="#FF5A4A" />
+    <Setter Property="Foreground" Value="#FF5A4A" />
+  </Style>
+  <Style Selector="Button.drun:pressed">
+    <Setter Property="RenderTransform" Value="translate(0px, 1px)" />
+  </Style>
+
+  <!-- ===================================================== phones: finger-sized -->
+  <Style Selector=":is(Control).touch Button.dk">
+    <Setter Property="Height" Value="44" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector=":is(Control).touch Button.dk.push">
+    <Setter Property="FontSize" Value="11.5" />
+  </Style>
+  <Style Selector=":is(Control).touch Button.dk.pill">
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector=":is(Control).touch Border.dstep, :is(Control).touch Border.dseg">
+    <Setter Property="Height" Value="44" />
+  </Style>
+  <Style Selector=":is(Control).touch Button.seg">
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector=":is(Control).touch Border.dwell">
+    <Setter Property="Height" Value="38" />
+  </Style>
+  <Style Selector=":is(Control).touch RepeatButton.dstepbtn">
+    <Setter Property="Width" Value="40" />
+  </Style>
+  <Style Selector=":is(Control).touch TextBlock.dvalue">
+    <Setter Property="FontSize" Value="15" />
+  </Style>
+  <Style Selector=":is(Control).touch Button.drun">
+    <Setter Property="Height" Value="54" />
+  </Style>
+  <Style Selector=":is(Control).touch TextBlock.dcap">
+    <Setter Property="FontSize" Value="11" />
+  </Style>
+</Styles>

@@ -1,0 +1,262 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:TritonScope.GUI.ViewModels"
+             xmlns:c="using:TritonScope.GUI.Controls"
+             mc:Ignorable="d" d:DesignWidth="1500" d:DesignHeight="860"
+             x:Class="TritonScope.GUI.Views.DesktopPanelView"
+             x:DataType="vm:VmScope"
+             Background="{StaticResource PanelBrush}">
+  <!-- The DS1102E front panel, laid out as on the scope: screen and soft keys on the left,
+       MENU / RUN CONTROL above VERTICAL, HORIZONTAL and TRIGGER on the right, inputs below.
+       The controls side is placed from measurements of a photo of the real panel (580 x 600 units
+       for the area from the multi-function knob to the BNC inputs), so knobs and keys keep its
+       proportions. -->
+  <UserControl.Resources>
+    <StreamGeometry x:Key="PushGeometry">M4,0 L6,0 L6,5 L9,5 L5,9 L1,5 L4,5 Z M0,10.5 L10,10.5 L10,12 L0,12 Z</StreamGeometry>
+    <StreamGeometry x:Key="UpDownGeometry">M5,0 L10,5 L0,5 Z M0,7 L10,7 L5,12 Z</StreamGeometry>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="PathIcon.push">
+      <Setter Property="Data" Value="{StaticResource PushGeometry}" />
+      <Setter Property="Width" Value="10" />
+      <Setter Property="Height" Value="12" />
+      <Setter Property="Foreground" Value="{StaticResource PanelTextBrush}" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <Style Selector="PathIcon.updown">
+      <Setter Property="Data" Value="{StaticResource UpDownGeometry}" />
+      <Setter Property="Width" Value="8" />
+      <Setter Property="Height" Value="10" />
+      <Setter Property="Foreground" Value="{StaticResource PanelTextBrush}" />
+    </Style>
+    <Style Selector="c|RotaryKnob">
+      <Setter Property="ToolTip.Placement" Value="Top" />
+      <Setter Property="ToolTip.ShowDelay" Value="250" />
+    </Style>
+    <!-- Key sizes as on the panel. -->
+    <Style Selector="c|CenteredCanvas > Button.key">
+      <Setter Property="Width" Value="60" />
+      <Setter Property="Height" Value="31" />
+      <Setter Property="MinWidth" Value="0" />
+    </Style>
+    <Style Selector="c|CenteredCanvas > Button.key.menu">
+      <Setter Property="Width" Value="66" />
+      <Setter Property="Height" Value="34" />
+    </Style>
+    <Style Selector="c|CenteredCanvas > Button.key.run">
+      <Setter Property="Width" Value="86" />
+      <Setter Property="Height" Value="44" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="CornerRadius" Value="11" />
+    </Style>
+    <Style Selector="c|CenteredCanvas > Border.surround">
+      <Setter Property="Width" Value="82" />
+      <Setter Property="Height" Value="48" />
+      <Setter Property="Padding" Value="8,8" />
+      <Setter Property="CornerRadius" Value="10" />
+    </Style>
+    <Style Selector="Border.surround > Button.key">
+      <Setter Property="Width" Value="NaN" />
+      <Setter Property="Height" Value="NaN" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="c|CenteredCanvas > Button.key.channel">
+      <Setter Property="Width" Value="66" />
+      <Setter Property="Height" Value="32" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="c|CenteredCanvas > TextBlock.print">
+      <Setter Property="FontSize" Value="9" />
+    </Style>
+    <Style Selector="Path.printed">
+      <Setter Property="Stroke" Value="{StaticResource PanelTextBrush}" />
+      <Setter Property="StrokeThickness" Value="1.3" />
+    </Style>
+  </UserControl.Styles>
+
+  <!-- The whole panel is laid out at one natural size and scaled as a picture, so screen, keys and
+       knobs keep the scope's proportions at any window size. -->
+  <Viewbox Stretch="Uniform" Margin="16,12">
+    <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="26">
+
+      <!-- ===================================================== screen side -->
+      <DockPanel Grid.Column="0" VerticalAlignment="Center">
+        <!-- Label strip above the screen. -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="2,0,62,8">
+          <TextBlock Text="RIGOL" FontFamily="Georgia, Times New Roman, serif" FontSize="26" FontWeight="Black"
+                     Foreground="#16181B" VerticalAlignment="Bottom" />
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="16" VerticalAlignment="Bottom" Margin="0,0,0,3">
+            <TextBlock Text="DS1102E" FontSize="15" FontWeight="Bold" Foreground="#16181B" />
+            <TextBlock Text="Digital Oscilloscope" FontSize="12" Foreground="#2C3340" VerticalAlignment="Bottom" />
+            <TextBlock Text="100MHz  1GSa/s" FontSize="12" Foreground="#2C3340" VerticalAlignment="Bottom" />
+          </StackPanel>
+        </Grid>
+
+        <!-- USB host port below the screen. -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="4,12,0,0">
+          <Border Width="34" Height="16" CornerRadius="2" Background="#2A2D31" BorderBrush="#8A9096" BorderThickness="1.5">
+            <Border Margin="4,4" Background="#E6E8EA" CornerRadius="1" />
+          </Border>
+          <TextBlock Text="USB" Classes="print" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- The screen in its bezel, with MENU ON/OFF and the five soft keys beside it. -->
+        <DockPanel>
+          <Grid DockPanel.Dock="Right" Margin="14,0,0,0" Width="46">
+            <Button Classes="key round" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,4,0,0"
+                    Command="{Binding KeyCommand}" CommandParameter="MENU"
+                    ToolTip.Tip="MENU ON/OFF: show or hide the menu" />
+            <c:SoftKeyPanel Margin="0,12" KeyHeightFraction="0.78">
+              <Button Classes="key soft" Command="{Binding KeyCommand}" CommandParameter="F1" HorizontalAlignment="Center" />
+              <Button Classes="key soft" Command="{Binding KeyCommand}" CommandParameter="F2" HorizontalAlignment="Center" />
+              <Button Classes="key soft" Command="{Binding KeyCommand}" CommandParameter="F3" HorizontalAlignment="Center" />
+              <Button Classes="key soft" Command="{Binding KeyCommand}" CommandParameter="F4" HorizontalAlignment="Center" />
+              <Button Classes="key soft" Command="{Binding KeyCommand}" CommandParameter="F5" HorizontalAlignment="Center" />
+            </c:SoftKeyPanel>
+          </Grid>
+          <Border Background="#101215" CornerRadius="8" Padding="12" BorderBrush="#5C6066" BorderThickness="1"
+                  BoxShadow="inset 0 3 8 0 #C0000000, 0 1 0 0 #FFFFFFFF">
+            <c:ScopeScreen Scope="{Binding}" />
+          </Border>
+        </DockPanel>
+      </DockPanel>
+
+      <!-- ===================================================== controls side -->
+      <Grid Grid.Column="1" Width="580" Height="600" VerticalAlignment="Center">
+
+        <!-- Printed on the panel: section outlines, the channel-key bracket, the knobs' turn arrows. -->
+        <Canvas>
+          <HeaderedContentControl Classes="group" Header="MENU" Canvas.Left="95" Canvas.Top="0" Width="277" Height="160" />
+          <HeaderedContentControl Classes="group" Header="RUN CONTROL" Canvas.Left="378" Canvas.Top="0" Width="202" Height="160" />
+          <HeaderedContentControl Classes="group" Header="VERTICAL" Canvas.Left="0" Canvas.Top="170" Width="276" Height="350" />
+          <HeaderedContentControl Classes="group" Header="HORIZONTAL" Canvas.Left="281" Canvas.Top="170" Width="157" Height="350" />
+          <HeaderedContentControl Classes="group" Header="TRIGGER" Canvas.Left="443" Canvas.Top="170" Width="137" Height="350" />
+
+          <!-- CH1 / CH2 / MATH / REF bracket, joined to OFF. -->
+          <Path Classes="printed" Data="M87,211 H101 Q109,211 109,219 V405 Q109,413 101,413 H79 M87,277 H109 M87,347 H163" />
+          <!-- Turn arrows by the SCALE knobs (towards V and s). -->
+          <Path Classes="printed" Data="M151,447 Q139,462 140,484 M136,478 L140,486 L144,478" />
+          <Path Classes="printed" Data="M316,447 Q304,462 305,484 M301,478 L305,486 L309,478" />
+        </Canvas>
+
+        <!-- Keys, knobs and labels, each placed by its centre. -->
+        <c:CenteredCanvas>
+          <!-- Multi-function knob. -->
+          <TextBlock Canvas.Left="45" Canvas.Top="48" Text="&#x21BB;" FontSize="30" FontWeight="Bold" Foreground="#7A1E10" />
+          <c:RotaryKnob Canvas.Left="46" Canvas.Top="123" Diameter="62"
+                        StepCommand="{Binding MultiFunctionCommand}" PushCommand="{Binding MultiFunctionPushCommand}"
+                        ToolTip.Tip="{Binding MultiFunctionText}" />
+          <PathIcon Classes="push" Canvas.Left="82" Canvas.Top="84" />
+
+          <!-- MENU. -->
+          <Button Classes="key menu" Canvas.Left="140" Canvas.Top="58" Content="Measure" Command="{Binding KeyCommand}" CommandParameter="Measure" />
+          <Button Classes="key menu" Canvas.Left="233" Canvas.Top="58" Content="Acquire" Command="{Binding KeyCommand}" CommandParameter="Acquire" />
+          <Button Classes="key menu" Canvas.Left="326" Canvas.Top="58" Content="Storage" Command="{Binding KeyCommand}" CommandParameter="Storage" />
+          <Button Classes="key menu" Canvas.Left="140" Canvas.Top="122" Content="Cursor" Command="{Binding KeyCommand}" CommandParameter="Cursor" />
+          <Button Classes="key menu" Canvas.Left="233" Canvas.Top="122" Content="Display" Command="{Binding KeyCommand}" CommandParameter="Display" />
+          <Button Classes="key menu" Canvas.Left="326" Canvas.Top="122" Content="Utility" Command="{Binding KeyCommand}" CommandParameter="Utility" />
+
+          <!-- RUN CONTROL. -->
+          <Button Classes="key run" Canvas.Left="430" Canvas.Top="90" Content="AUTO" Command="{Binding KeyCommand}" CommandParameter="AUTO"
+                  ToolTip.Tip="AUTO: set up the scope for the signals present" />
+          <Button Classes="key run" Classes.lit="{Binding Running}" Classes.stopped="{Binding !Running}"
+                  Canvas.Left="528" Canvas.Top="90" Content="RUN/STOP" Command="{Binding KeyCommand}" CommandParameter="RUN/STOP"
+                  ToolTip.Tip="RUN/STOP: green while acquiring, red when stopped" />
+
+          <!-- VERTICAL: channel keys in their printed surrounds, lit while the channel is on. -->
+          <Border Classes="surround" Canvas.Left="46" Canvas.Top="211" Background="{StaticResource Ch1Brush}">
+            <Button Classes="key" Classes.lit="{Binding Ch1.IsOn}" Content="CH1" Command="{Binding KeyCommand}" CommandParameter="CH1" />
+          </Border>
+          <Border Classes="surround" Canvas.Left="46" Canvas.Top="277" Background="{StaticResource Ch2Brush}">
+            <Button Classes="key" Classes.lit="{Binding Ch2.IsOn}" Content="CH2" Command="{Binding KeyCommand}" CommandParameter="CH2" />
+          </Border>
+          <Border Classes="surround" Canvas.Left="46" Canvas.Top="347" Background="{StaticResource MathBrush}">
+            <Button Classes="key" Classes.lit="{Binding MathChannel.IsOn}" Content="MATH" Command="{Binding KeyCommand}" CommandParameter="MATH" />
+          </Border>
+          <Button Classes="key channel" Classes.lit="{Binding RefChannel.IsOn}" Canvas.Left="46" Canvas.Top="413"
+                  Content="REF" Command="{Binding KeyCommand}" CommandParameter="REF" />
+
+          <StackPanel Canvas.Left="199" Canvas.Top="204" Orientation="Horizontal" Spacing="4">
+            <PathIcon Classes="updown" />
+            <TextBlock Classes="print" Text="POSITION" FontSize="9" />
+          </StackPanel>
+          <c:RotaryKnob Canvas.Left="199" Canvas.Top="260" Diameter="74"
+                        StepCommand="{Binding VerticalPositionCommand}" PushCommand="{Binding VerticalPositionPushCommand}"
+                        ToolTip.Tip="{Binding VerticalPositionText}" />
+          <PathIcon Classes="push" Canvas.Left="251" Canvas.Top="240" />
+          <Button Classes="key" Canvas.Left="193" Canvas.Top="347" Content="OFF" Command="{Binding KeyCommand}" CommandParameter="OFF"
+                  ToolTip.Tip="OFF: turn off the selected channel" />
+          <StackPanel Canvas.Left="199" Canvas.Top="390" Orientation="Horizontal" Spacing="4">
+            <PathIcon Classes="updown" />
+            <TextBlock Classes="print" Text="SCALE" FontSize="9" />
+          </StackPanel>
+          <c:RotaryKnob Canvas.Left="199" Canvas.Top="460" Diameter="104"
+                        StepCommand="{Binding VerticalScaleCommand}" PushCommand="{Binding VerticalScalePushCommand}"
+                        ToolTip.Tip="{Binding VerticalScaleText}" />
+          <PathIcon Classes="push" Canvas.Left="256" Canvas.Top="400" />
+          <TextBlock Classes="print" Canvas.Left="141" Canvas.Top="500" Text="V" />
+          <TextBlock Classes="print" Canvas.Left="258" Canvas.Top="500" Text="mV" />
+
+          <!-- HORIZONTAL. -->
+          <TextBlock Classes="print" Canvas.Left="359" Canvas.Top="204" Text="&#x25C1; POSITION &#x25B7;" />
+          <c:RotaryKnob Canvas.Left="359" Canvas.Top="260" Diameter="74"
+                        StepCommand="{Binding HorizontalPositionCommand}" PushCommand="{Binding HorizontalPositionPushCommand}"
+                        ToolTip.Tip="{Binding HorizontalPositionText}" />
+          <PathIcon Classes="push" Canvas.Left="415" Canvas.Top="240" />
+          <Button Classes="key" Canvas.Left="359" Canvas.Top="347" Content="MENU" Command="{Binding KeyCommand}" CommandParameter="HMENU" />
+          <TextBlock Classes="print" Canvas.Left="359" Canvas.Top="390" Text="&#x25C1; SCALE &#x25B7;" />
+          <c:RotaryKnob Canvas.Left="359" Canvas.Top="460" Diameter="104"
+                        StepCommand="{Binding HorizontalScaleCommand}" PushCommand="{Binding HorizontalScalePushCommand}"
+                        ToolTip.Tip="{Binding HorizontalScaleText}" />
+          <PathIcon Classes="push" Canvas.Left="420" Canvas.Top="400" />
+          <TextBlock Classes="print" Canvas.Left="304" Canvas.Top="500" Text="s" />
+          <TextBlock Classes="print" Canvas.Left="416" Canvas.Top="500" Text="ns" />
+
+          <!-- TRIGGER. -->
+          <StackPanel Canvas.Left="508" Canvas.Top="204" Orientation="Horizontal" Spacing="4">
+            <PathIcon Classes="updown" />
+            <TextBlock Classes="print" Text="LEVEL" FontSize="9" />
+          </StackPanel>
+          <c:RotaryKnob Canvas.Left="511" Canvas.Top="260" Diameter="74"
+                        StepCommand="{Binding TriggerLevelStepCommand}" PushCommand="{Binding TriggerLevelPushCommand}"
+                        ToolTip.Tip="{Binding TriggerLevelText}" />
+          <PathIcon Classes="push" Canvas.Left="567" Canvas.Top="240" />
+          <Button Classes="key" Canvas.Left="511" Canvas.Top="347" Content="MENU" Command="{Binding KeyCommand}" CommandParameter="TMENU" />
+          <Button Classes="key" Canvas.Left="511" Canvas.Top="413" Content="50%" Command="{Binding KeyCommand}" CommandParameter="50%"
+                  ToolTip.Tip="50%: set the trigger level to the middle of the signal" />
+          <Button Classes="key" Canvas.Left="511" Canvas.Top="479" Content="FORCE" Command="{Binding KeyCommand}" CommandParameter="FORCE"
+                  ToolTip.Tip="FORCE: trigger now" />
+          <TextBlock Classes="print" Canvas.Left="561" Canvas.Top="494" Text="Local" FontStyle="Italic" />
+
+          <!-- Inputs. -->
+          <Border Canvas.Left="82" Canvas.Top="536" Background="{StaticResource Ch1Brush}" CornerRadius="3" Padding="8,1">
+            <TextBlock Classes="print" Text="CH1  X" />
+          </Border>
+          <c:BncConnector Canvas.Left="82" Canvas.Top="572" Size="44" />
+          <Border Canvas.Left="248" Canvas.Top="536" Background="{StaticResource Ch2Brush}" CornerRadius="3" Padding="8,1">
+            <TextBlock Classes="print" Text="CH2  Y" />
+          </Border>
+          <c:BncConnector Canvas.Left="248" Canvas.Top="572" Size="44" />
+          <TextBlock Classes="print" Canvas.Left="414" Canvas.Top="536" Text="EXT TRIG" />
+          <c:BncConnector Canvas.Left="414" Canvas.Top="572" Size="44" />
+
+          <!-- Probe compensation terminals. -->
+          <StackPanel Canvas.Left="546" Canvas.Top="566" Orientation="Horizontal" Spacing="10">
+            <StackPanel Spacing="2">
+              <Path Data="M0,8 L0,2 L5,2 L5,8 L10,8 L10,2 L12,2" Stroke="{StaticResource PanelTextBrush}" StrokeThickness="1.2" HorizontalAlignment="Center" />
+              <Border Width="8" Height="18" Background="#C8CDD2" BorderBrush="#7D848B" BorderThickness="1" CornerRadius="1" />
+            </StackPanel>
+            <StackPanel Spacing="2">
+              <Path Data="M5,0 L5,5 M0,5 L10,5 M2,7 L8,7 M4,9 L6,9" Stroke="{StaticResource PanelTextBrush}" StrokeThickness="1.2" HorizontalAlignment="Center" />
+              <Border Width="8" Height="18" Background="#C8CDD2" BorderBrush="#7D848B" BorderThickness="1" CornerRadius="1" />
+            </StackPanel>
+          </StackPanel>
+        </c:CenteredCanvas>
+      </Grid>
+    </Grid>
+  </Viewbox>
+</UserControl>
