@@ -1,8 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using TritonScope.Core.Scpi;
+using TritonScope.Core.Transport;
 using TritonScope.GUI.Rendering;
 
 namespace TritonScope.GUI.ViewModels;
@@ -13,9 +17,10 @@ public enum TriggerSlope { Rising, Falling, Both }
 public enum Sweep { Auto, Normal, Single }
 
 /// <summary>
-/// A pretend DS1102E for designing the front panel: it keeps the scope's settings, reacts to the
-/// keys and knobs the way the real scope does, and makes up a test signal. Nothing here talks
-/// to a real scope yet.
+/// The DS1102E behind the front panel. It keeps the scope's settings and reacts to the keys and
+/// knobs the way the real scope does. With no scope connected it makes up a test signal; once
+/// connected (<see cref="IsLive"/>) a <see cref="LiveLink"/> sends every change to the scope and
+/// brings back its settings, waveforms and measurements.
 /// </summary>
 public partial class VmScope : ViewModelBase
 {
@@ -120,7 +125,9 @@ public partial class VmScope : ViewModelBase
     };
 
     /// <summary>The run-status text in the top bar.</summary>
-    public string RunStatus => !Running ? "STOP" : _triggered ? "T'D" : Sweep == Sweep.Auto ? "AUTO" : "WAIT";
+    public string RunStatus => IsLive
+        ? _liveStatus ?? (Running ? "RUN" : "STOP")
+        : !Running ? "STOP" : _triggered ? "T'D" : Sweep == Sweep.Auto ? "AUTO" : "WAIT";
 
     /// <summary>A short-lived readout at the bottom left of the graticule, e.g. after turning LEVEL.</summary>
     public string? OverlayText { get; private set; }
@@ -152,6 +159,141 @@ public partial class VmScope : ViewModelBase
         Ch2.IsSelected = value == VerticalTarget.Ch2;
         MathChannel.IsSelected = value == VerticalTarget.Math;
         RefChannel.IsSelected = value == VerticalTarget.Ref;
+    }
+
+    // ---------------------------------------------------------------- the real scope
+
+    private LiveLink? _link;
+    private Task _linkStopped = Task.CompletedTask;
+    private string _scopeName = "";
+    private string? _liveStatus;
+    private byte[]? _liveCh1, _liveCh2;
+
+    /// <summary>Whether the panel is tied to a real scope rather than showing made-up data.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(ConnectionText), nameof(ConnectionTip))]
+    private bool _isLive;
+
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(ConnectionText), nameof(ConnectionTip))]
+    private bool _isConnecting;
+
+    /// <summary>Why the last try to connect failed or the link dropped, in plain words; null when all is well.</summary>
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(ConnectionTip), nameof(HasConnectionProblem))]
+    private string? _connectionProblem;
+
+    public bool HasConnectionProblem => ConnectionProblem is not null;
+
+    /// <summary>The badge by the brand: DEMO, CONNECTING or LIVE.</summary>
+    public string ConnectionText => IsConnecting ? "CONNECTING" : IsLive ? "LIVE" : "DEMO";
+
+    public string ConnectionTip =>
+        IsConnecting ? "Looking for the scope on USB"
+        : IsLive ? $"Connected to {_scopeName}. Click to disconnect and give the scope its keys back."
+        : ConnectionProblem is { } problem ? $"{problem} Click to try again."
+        : "No scope connected: showing made-up data. Click to connect to the scope on USB.";
+
+    /// <summary>The newest waveform points the scope sent for a channel, or null.</summary>
+    public byte[]? LiveTrace(VmChannel ch) => ch == Ch1 ? _liveCh1 : ch == Ch2 ? _liveCh2 : null;
+
+    /// <summary>Connects to the scope found on USB, or disconnects when connected.</summary>
+    [RelayCommand]
+    private async Task Connect()
+    {
+        if (_link is not null)
+        {
+            Disconnect(null);
+            return;
+        }
+        IsConnecting = true;
+        ConnectionProblem = null;
+        try
+        {
+            await _linkStopped;
+            var (session, name) = await Task.Run(OpenScope);
+            _scopeName = name;
+            _liveStatus = null;
+            _liveCh1 = _liveCh2 = null;
+            _link = new LiveLink(this, session);
+            IsLive = true;
+            _link.Start();
+        }
+        catch (Exception e)
+        {
+            // Whatever goes wrong, the panel carries on with made-up data and says why.
+            ConnectionProblem = e.Message;
+        }
+        finally
+        {
+            IsConnecting = false;
+        }
+        Changed();
+    }
+
+    /// <summary>Stops the link and gives the scope its keys back, as when the app closes.</summary>
+    public Task DisconnectAsync()
+    {
+        Disconnect(null);
+        return _linkStopped;
+    }
+
+    /// <summary>The link stopped by itself (unplugged, or the scope stopped answering).</summary>
+    internal void LinkFailed(LiveLink link, Exception error)
+    {
+        if (link == _link)
+            Disconnect($"Lost the scope: {error.Message}");
+    }
+
+    /// <summary>A frame from the scope, after its settings have gone onto the panel.</summary>
+    internal void ApplyLive(string? status, byte[]? ch1, byte[]? ch2)
+    {
+        if (status is not null)
+        {
+            Running = status != "STOP";
+            _liveStatus = status;
+        }
+        _liveCh1 = ch1;
+        _liveCh2 = ch2;
+        Changed();
+    }
+
+    partial void OnRunningChanged(bool value)
+    {
+        // Until the scope reports its status again.
+        if (IsLive)
+            _liveStatus = value ? "RUN" : "STOP";
+    }
+
+    private void Disconnect(string? problem)
+    {
+        if (_link is { } link)
+        {
+            _link = null;
+            _linkStopped = link.StopAsync();
+        }
+        _liveStatus = null;
+        _liveCh1 = _liveCh2 = null;
+        IsLive = false;
+        ConnectionProblem = problem;
+        Changed();
+    }
+
+    private static (ScpiSession Session, string Name) OpenScope()
+    {
+        var scopes = ScopeFinder.FindUsb();
+        if (scopes.Count == 0)
+            throw new ScopeLinkException("No scope found on USB. Check the cable, and that the scope's USB setting (Utility, I/O setting) is Computer.");
+        var scope = scopes.FirstOrDefault(s => s.Open is not null)
+            ?? throw new ScopeLinkException(scopes[0].Problem ?? "The scope can't be opened.");
+        var session = new ScpiSession(scope.Open!());
+        try
+        {
+            session.Identify();
+            return (session, scope.Name);
+        }
+        catch
+        {
+            session.Dispose();
+            throw;
+        }
     }
 
     // ---------------------------------------------------------------- knobs
@@ -337,6 +479,13 @@ public partial class VmScope : ViewModelBase
             case "Utility": Open(ScopeMenu.Utility); break;
             case "HMENU": Open(ScopeMenu.Horizontal); break;
             case "TMENU": Open(ScopeMenu.Trigger); break;
+            case "50%" or "FORCE" when _link is not null:
+                _link.Action(key);
+                break;
+            case "AUTO" when _link is not null:
+                _link.Action(key);
+                MenuVisible = false;
+                break;
             case "50%":
                 TriggerLevel = TriggerChannel == Ch1 ? 1.5 - (Ch1.Coupling == Coupling.AC ? 1.5 : 0) : 0;
                 ShowTriggerLevel();
@@ -646,7 +795,7 @@ public partial class VmScope : ViewModelBase
             OverlayLineY = null;
             DisplayChanged?.Invoke(this, EventArgs.Empty);
         }
-        if (!Running)
+        if (!Running || IsLive)
             return;
 
         // The made-up CH1 square wave spans 0..3 V (or -1.5..1.5 V AC coupled): trigger only inside it.
@@ -704,8 +853,11 @@ public partial class VmScope : ViewModelBase
         OnPropertyChanged(nameof(RunStateText));
         OnPropertyChanged(nameof(RunHintText));
         OnPropertyChanged(nameof(OpenMenu));
-        Measure(Ch1);
-        Measure(Ch2);
+        if (!IsLive)
+        {
+            Measure(Ch1);
+            Measure(Ch2);
+        }
         OnPropertyChanged(nameof(CurrentMenu));
         DisplayChanged?.Invoke(this, EventArgs.Empty);
     }

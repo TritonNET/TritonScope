@@ -21,4 +21,12 @@
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TritonScope.Core\TritonScope.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TritonScope.GUI.Tests" />
+  </ItemGroup>
 </Project>

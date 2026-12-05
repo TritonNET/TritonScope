@@ -126,6 +126,15 @@ public sealed class ScreenRenderer
     private static void DrawTraces(VmScope scope, PixelCanvas c)
     {
         c.SetClip(Left + 1, Top + 1, Right - 1, Bottom - 1);
+        if (scope.IsLive)
+        {
+            // Only what the scope sent: MATH and REF aren't read from it yet.
+            foreach (var ch in new[] { scope.Ch2, scope.Ch1 })
+                if (ch.IsOn && scope.LiveTrace(ch) is { Length: > 0 } points)
+                    DrawLiveTrace(points, scope.Dots, ch.Color, c);
+            c.ResetClip();
+            return;
+        }
         if (scope.RefChannel.IsOn) DrawTrace(scope, scope.RefChannel, c);
         if (scope.MathChannel.IsOn) DrawTrace(scope, scope.MathChannel, c);
         if (scope.Ch2.IsOn) DrawTrace(scope, scope.Ch2, c);
@@ -162,6 +171,49 @@ public sealed class ScreenRenderer
             prev = scope.RowFor(ch, scope.Input(ch, t1));
         }
     }
+
+    /// <summary>
+    /// Draws the scope's own waveform points: they are already screen rows (byte 125 is the centre line, 25 counts a
+    /// division), and they span the graticule's 12 divisions from left to right.
+    /// </summary>
+    internal static void DrawLiveTrace(byte[] points, bool dots, uint color, PixelCanvas c)
+    {
+        int n = points.Length;
+        double perPixel = (Right - Left) / (double)n;
+        if (dots)
+        {
+            for (int i = 0; i < n; i++)
+                c.Set(Left + (int)(i * perPixel), RowOf(points[i]), color);
+            return;
+        }
+        // Vectors: each column from the lowest to the highest point in it, joined to the column before.
+        int? prev = null;
+        int i0 = 0;
+        for (int x = Left; x < Right && i0 < n; x++)
+        {
+            int i1 = Math.Min(n, (int)Math.Ceiling((x + 1 - Left) / perPixel));
+            if (i1 <= i0)
+                continue;
+            int yMin = int.MaxValue, yMax = int.MinValue;
+            for (int i = i0; i < i1; i++)
+            {
+                int y = RowOf(points[i]);
+                yMin = Math.Min(yMin, y);
+                yMax = Math.Max(yMax, y);
+            }
+            if (prev is int p)
+            {
+                yMin = Math.Min(yMin, p);
+                yMax = Math.Max(yMax, p);
+            }
+            c.VLine(x, yMin, yMax, color);
+            prev = RowOf(points[i1 - 1]);
+            i0 = i1;
+        }
+    }
+
+    /// <summary>The screen row of a waveform byte.</summary>
+    internal static int RowOf(byte b) => CenterY + (b - Core.Scpi.Ds1000e.CentreByte);
 
     // ------------------------------------------------------------------ markers
 

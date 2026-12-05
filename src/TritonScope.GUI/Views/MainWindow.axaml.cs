@@ -1,6 +1,7 @@
 using System;
 using Avalonia;
 using Avalonia.Controls;
+using TritonScope.GUI.ViewModels;
 
 namespace TritonScope.GUI.Views;
 
@@ -29,6 +30,14 @@ public partial class MainWindow : Window
         Size size = Fit(DesktopView.DesignSize, room);
         Width = size.Width;
         Height = size.Height;
+    }
+
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        // Give the scope its keys back: in remote mode it ignores its own front panel.
+        if (DataContext is VmScope { IsLive: true } scope)
+            scope.DisconnectAsync().Wait(TimeSpan.FromSeconds(3));
+        base.OnClosing(e);
     }
 
     /// <summary>The design size scaled down, keeping its shape, until it fits the room; never scaled up.</summary>

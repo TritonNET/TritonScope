@@ -18,9 +18,11 @@ available from the app, so the scope stays fully usable even when its own
 front panel isn't. Traces stream live onto a copy of the scope's screen, and
 captures can be saved for later.
 
-> **Status:** early development. The app runs against a simulated scope
-> (DEMO). The link to the real scope is being built; `tscope` (below) already
-> checks it.
+> **Status:** early development. On Windows the app connects to the scope over
+> USB and shows it live: channels, timebase, trigger, run and stop, and
+> measurements. Math and reference traces, the other menus, RS232, Linux and
+> Android are still to come. With no scope connected it shows made-up data
+> (DEMO).
 
 ## Features
 
@@ -78,6 +80,14 @@ SUBSYSTEM=="usbmisc", KERNEL=="usbtmc*", ATTRS{idVendor}=="1ab1", ATTRS{idProduc
 
 Then run `sudo udevadm control --reload-rules` and plug the scope in again.
 
+### Connecting from the app
+
+Click the amber **DEMO** badge beside the TritonScope name. The app finds the
+scope on USB and connects, and the badge turns green and reads **LIVE**. If it
+can't connect, a short note under the badge says why. Click the badge again to
+disconnect. Closing the app disconnects too, and gives the scope its own keys
+back.
+
 ### Checking the connection
 
 `tscope` is a small command-line tool that checks the USB link:
@@ -111,8 +121,9 @@ so it can't be changed while the front panel is out of action.
 | `artifacts/icons` | The app icon: SVG sources, PNGs from 16 to 1024 px, and the Windows `.ico`. Run `build-icons.ps1` there to rebuild them after editing an SVG. |
 | `src/TritonScope.GUI` | The app's screens, shared by the desktop and Android apps. |
 | `src/TritonScope.GUI.Desktop`, `src/TritonScope.GUI.Android` | The desktop (Windows, Linux) and Android apps. |
-| `src/TritonScope.Core` | The link to the scope: USB (WinUSB, VISA, Linux `usbtmc`), the USBTMC protocol, and the scope's commands. |
-| `src/TritonScope.Core.Tests` | Tests for the link, against a simulated USB device. |
+| `src/TritonScope.Core` | The link to the scope: USB (WinUSB, VISA, Linux `usbtmc`), the USBTMC protocol, the scope's commands, and the live loop that keeps the app in step with the scope. |
+| `src/TritonScope.Core.Tests` | Tests for the link and the live loop, against a simulated USB device. |
+| `src/TritonScope.GUI.Tests` | Tests for how the app's controls map to scope commands and back, and for drawing the scope's traces. |
 | `src/TritonScope.Cli` | `tscope`, the command-line connection checker. |
 
 ## License

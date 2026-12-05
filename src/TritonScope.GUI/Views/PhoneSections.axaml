@@ -271,20 +271,23 @@
 
     <!-- ===================================================== the app and the scope -->
     <Border Classes="dsec" Padding="12">
-      <Grid ColumnDefinitions="Auto,12,*,Auto">
-        <Image Source="avares://TritonScope.GUI/Assets/Icons/tritonscope-128.png" Width="36" Height="36" />
-        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
-          <TextBlock Text="TritonScope" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource DkText}" />
-          <TextBlock Text="RIGOL DS1102E" FontSize="11" Foreground="{StaticResource DkMuted}" LetterSpacing="0.5" />
-        </StackPanel>
-        <Border Grid.Column="3" VerticalAlignment="Center" CornerRadius="11" Padding="9,4" Background="#211A08"
-                BorderBrush="#5C4712" BorderThickness="1">
-          <StackPanel Orientation="Horizontal" Spacing="6">
-            <Ellipse Width="7" Height="7" Fill="#FFB020" VerticalAlignment="Center" />
-            <TextBlock Text="DEMO" FontSize="10.5" FontWeight="SemiBold" LetterSpacing="1" Foreground="#FFB020" />
+      <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="Auto,12,*,Auto">
+          <Image Source="avares://TritonScope.GUI/Assets/Icons/tritonscope-128.png" Width="36" Height="36" />
+          <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="1">
+            <TextBlock Text="TritonScope" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource DkText}" />
+            <TextBlock Text="RIGOL DS1102E" FontSize="11" Foreground="{StaticResource DkMuted}" LetterSpacing="0.5" />
           </StackPanel>
-        </Border>
-      </Grid>
+          <Button Grid.Column="3" Classes="dconn" Classes.live="{Binding IsLive}" Command="{Binding ConnectCommand}"
+                  ToolTip.Tip="{Binding ConnectionTip}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Ellipse Width="7" Height="7" Fill="{Binding $parent[Button].Foreground}" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding ConnectionText}" LetterSpacing="1" />
+            </StackPanel>
+          </Button>
+        </Grid>
+        <TextBlock Classes="dproblem" Text="{Binding ConnectionProblem}" IsVisible="{Binding HasConnectionProblem}" />
+      </StackPanel>
     </Border>
   </StackPanel>
 </UserControl>

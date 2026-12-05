@@ -284,6 +284,52 @@
     <Setter Property="RenderTransform" Value="translate(0px, 1px)" />
   </Style>
 
+  <!-- ===================================================== connection badge -->
+  <!-- Amber DEMO while the data is made up, green LIVE while connected to the scope. -->
+  <Style Selector="Button.dconn">
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="Padding" Value="9,4" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="#211A08" />
+    <Setter Property="BorderBrush" Value="#5C4712" />
+    <Setter Property="Foreground" Value="#FFB020" />
+    <Setter Property="FontSize" Value="10.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.dconn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#2C230B" />
+    <Setter Property="BorderBrush" Value="#FFB020" />
+    <Setter Property="Foreground" Value="#FFB020" />
+  </Style>
+  <!-- While it connects the button is disabled: keep its colours. -->
+  <Style Selector="Button.dconn:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#211A08" />
+    <Setter Property="BorderBrush" Value="#5C4712" />
+    <Setter Property="Foreground" Value="#FFB020" />
+  </Style>
+  <Style Selector="Button.dconn.live">
+    <Setter Property="Background" Value="#0E2716" />
+    <Setter Property="BorderBrush" Value="#2E8F4B" />
+    <Setter Property="Foreground" Value="#3DFF74" />
+  </Style>
+  <Style Selector="Button.dconn.live:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#12321C" />
+    <Setter Property="BorderBrush" Value="#3DFF74" />
+    <Setter Property="Foreground" Value="#3DFF74" />
+  </Style>
+  <Style Selector="Button.dconn:pressed">
+    <Setter Property="RenderTransform" Value="translate(0px, 1px)" />
+  </Style>
+  <!-- Why the scope couldn't be reached, under the badge. -->
+  <Style Selector="TextBlock.dproblem">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Foreground" Value="#FF5A4A" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
   <!-- ===================================================== phones: finger-sized -->
   <Style Selector=":is(Control).touch Button.dk">
     <Setter Property="Height" Value="44" />
