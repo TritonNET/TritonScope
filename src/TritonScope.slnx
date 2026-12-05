@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="TritonScope.Core/TritonScope.Core.csproj" />
+  <Project Path="TritonScope.Core.Tests/TritonScope.Core.Tests.csproj" />
+  <Project Path="TritonScope.Cli/TritonScope.Cli.csproj" />
   <Project Path="TritonScope.GUI/TritonScope.GUI.csproj" />
   <Project Path="TritonScope.GUI.Desktop/TritonScope.GUI.Desktop.csproj" />
   <Project Path="TritonScope.GUI.Android/TritonScope.GUI.Android.csproj">

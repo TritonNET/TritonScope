@@ -18,8 +18,9 @@ available from the app, so the scope stays fully usable even when its own
 front panel isn't. Traces stream live onto a copy of the scope's screen, and
 captures can be saved for later.
 
-> **Status:** early development. There is nothing to build or run yet; this
-> page describes what TritonScope will do.
+> **Status:** early development. The app runs against a simulated scope
+> (DEMO). The link to the real scope is being built; `tscope` (below) already
+> checks it.
 
 ## Features
 
@@ -42,10 +43,54 @@ but haven't been tested.
 
 ## Connecting the scope
 
+Use the USB port on the back of the scope. The scope's USB device setting
+(Utility > IO Setup > USB Device) must be **Computer**, not PictBridge.
+
 | Connection | Windows | Linux |
 |---|---|---|
-| USB | [NI-VISA](https://www.ni.com/en/support/downloads/drivers/download.ni-visa.html) (a current version; the one bundled with Rigol's UltraScope doesn't install cleanly) | The kernel's `usbtmc` driver, plus a udev rule that gives your user access to `/dev/usbtmc*` |
+| USB | WinUSB, installed for the scope with Zadig. Or NI-VISA, if it's already installed. | The kernel's `usbtmc` driver, plus a udev rule |
 | RS232 | A serial port or USB serial adapter | A serial port or USB serial adapter |
+
+### USB on Windows
+
+Windows has no driver for the scope's USB protocol. Pick one of these:
+
+- **WinUSB, with Zadig** (small, nothing else to install). Download Zadig from
+  [zadig.akeo.ie](https://zadig.akeo.ie/) and plug the scope in. In Zadig,
+  choose Options > List All Devices, pick the scope (VID 1AB1, PID 0588),
+  choose **WinUSB**, and click Install Driver (or Replace Driver).
+- **NI-VISA.** If NI-VISA is installed, TritonScope uses it, and nothing else
+  is needed. Use a current version: the one bundled with Rigol's UltraScope
+  doesn't install cleanly on Windows 11.
+
+Installing WinUSB takes the scope away from NI-VISA, UltraScope and VISA
+scripts. To give it back, open Device Manager, find the scope, and roll back
+its driver.
+
+### USB on Linux
+
+The kernel's `usbtmc` driver shows the scope as `/dev/usbtmc0`. To let your
+user open it, add this rule as `/etc/udev/rules.d/70-rigol-ds1000e.rules`:
+
+```
+SUBSYSTEM=="usbmisc", KERNEL=="usbtmc*", ATTRS{idVendor}=="1ab1", ATTRS{idProduct}=="0588", MODE="0660", TAG+="uaccess"
+```
+
+Then run `sudo udevadm control --reload-rules` and plug the scope in again.
+
+### Checking the connection
+
+`tscope` is a small command-line tool that checks the USB link:
+
+```
+dotnet run --project src/TritonScope.Cli -- list     # the scopes found, and how each is reached
+dotnet run --project src/TritonScope.Cli -- idn      # ask the scope who it is
+dotnet run --project src/TritonScope.Cli -- wave     # read one CH1 waveform and draw it as text
+dotnet run --project src/TritonScope.Cli -- speed    # find how fast the scope can be asked
+```
+
+While it's connected, the scope shows "Rmt" and ignores its own keys. Its
+FORCE key gives the panel back.
 
 RS232 is much slower than USB: at the scope's default 9600 baud a two-channel
 refresh takes over a second. The baud rate is set in the scope's Utility menu,
@@ -64,6 +109,11 @@ so it can't be changed while the front panel is out of action.
 | Path | What's there |
 |---|---|
 | `artifacts/icons` | The app icon: SVG sources, PNGs from 16 to 1024 px, and the Windows `.ico`. Run `build-icons.ps1` there to rebuild them after editing an SVG. |
+| `src/TritonScope.GUI` | The app's screens, shared by the desktop and Android apps. |
+| `src/TritonScope.GUI.Desktop`, `src/TritonScope.GUI.Android` | The desktop (Windows, Linux) and Android apps. |
+| `src/TritonScope.Core` | The link to the scope: USB (WinUSB, VISA, Linux `usbtmc`), the USBTMC protocol, and the scope's commands. |
+| `src/TritonScope.Core.Tests` | Tests for the link, against a simulated USB device. |
+| `src/TritonScope.Cli` | `tscope`, the command-line connection checker. |
 
 ## License
 
