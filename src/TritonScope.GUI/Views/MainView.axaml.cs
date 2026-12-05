@@ -10,9 +10,6 @@ namespace TritonScope.GUI.Views;
 /// </summary>
 public partial class MainView : UserControl
 {
-    /// <summary>Below this size (in layout units) the full panel no longer fits.</summary>
-    public const double PanelMinWidth = 1100, PanelMinHeight = 600;
-
     private DesktopView? _desktop;
     private DesktopPanelView? _classic;
     private PhoneLandscapeView? _landscape;
@@ -45,7 +42,7 @@ public partial class MainView : UserControl
     {
         if (double.IsInfinity(size.Width) || double.IsInfinity(size.Height) || size.Width == 0)
             return;
-        string layout = ForcedLayout ?? (size.Width >= PanelMinWidth && size.Height >= PanelMinHeight
+        string layout = ForcedLayout ?? (DesktopView.ScaleFor(size) >= DesktopView.MinScale
             ? "panel"
             : size.Width > size.Height ? "landscape" : "portrait");
 
